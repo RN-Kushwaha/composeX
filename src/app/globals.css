@@ -1,0 +1,237 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+@layer base {
+  :root {
+    --background: 255 25% 97%;
+    --foreground: 255 10% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 255 10% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 255 10% 10%;
+    --primary: 255 35% 51%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 96.1%;
+    --secondary-foreground: 0 0% 9%;
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 45.1%;
+    --accent: 255 100% 87%;
+    --accent-foreground: 255 35% 51%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: 255 35% 51%;
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --radius: 0.5rem;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+  .dark {
+    --background: 255 10% 10%;
+    --foreground: 255 10% 95%;
+    --card: 255 10% 15%;
+    --card-foreground: 255 10% 95%;
+    --popover: 255 10% 10%;
+    --popover-foreground: 255 10% 95%;
+    --primary: 255 100% 87%;
+    --primary-foreground: 255 35% 51%;
+    --secondary: 0 0% 14.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 14.9%;
+    --muted-foreground: 0 0% 63.9%;
+    --accent: 255 35% 51%;
+    --accent-foreground: 255 10% 95%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 14.9%;
+    --input: 0 0% 14.9%;
+    --ring: 255 100% 87%;
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer components {
+  .ProseMirror {
+    @apply min-h-[400px] p-4;
+  }
+
+  .ProseMirror:focus {
+    outline: none;
+  }
+
+  .ProseMirror > * + * {
+      @apply mt-4;
+  }
+
+  .ProseMirror p {
+      @apply leading-relaxed;
+  }
+
+  .ProseMirror h1,
+  .ProseMirror h2,
+  .ProseMirror h3,
+  .ProseMirror h4 {
+      @apply font-headline font-bold tracking-tight;
+  }
+
+  .ProseMirror h1 {
+      @apply text-4xl lg:text-5xl;
+  }
+
+  .ProseMirror h2 {
+      @apply text-3xl lg:text-4xl;
+  }
+
+  .ProseMirror h3 {
+      @apply text-2xl lg:text-3xl;
+  }
+
+  .ProseMirror h4 {
+      @apply text-xl lg:text-2xl;
+  }
+
+  .ProseMirror ul {
+      @apply list-disc list-outside space-y-2 pl-6;
+  }
+
+  .ProseMirror ol {
+      @apply list-decimal list-outside space-y-2 pl-6;
+  }
+
+  .ProseMirror li > p {
+    @apply my-0;
+  }
+  
+  .ProseMirror li > ul,
+  .ProseMirror li > ol {
+    @apply my-2;
+  }
+
+  .ProseMirror blockquote {
+      @apply border-l-4 border-primary pl-4 italic text-muted-foreground;
+  }
+
+  .ProseMirror pre {
+      @apply rounded-md bg-muted p-4 font-code text-sm overflow-x-auto;
+  }
+
+  .ProseMirror code {
+      @apply relative rounded bg-muted px-[0.3rem] py-[0.2rem] font-code text-sm font-semibold;
+  }
+  
+  .ProseMirror pre code {
+    @apply bg-transparent p-0 font-normal text-foreground;
+  }
+
+  .ProseMirror a {
+      @apply text-primary underline decoration-primary/50 decoration-2 underline-offset-2 transition-colors hover:decoration-primary;
+  }
+
+  .ProseMirror img {
+      @apply rounded-lg border;
+  }
+  .ProseMirror img.ProseMirror-selectednode {
+      @apply outline-2 outline-ring outline-dashed;
+  }
+
+  .ProseMirror table {
+    @apply w-full my-4 table-auto border-collapse;
+  }
+  .ProseMirror table[data-border-outer="true"] {
+    @apply border border-border;
+  }
+  .ProseMirror table[data-border-rows="true"] tr {
+    @apply border-b border-border;
+  }
+  .ProseMirror table[data-border-cols="true"] th,
+  .ProseMirror table[data-border-cols="true"] td {
+    @apply border-r border-border;
+  }
+  .ProseMirror table th:last-child,
+  .ProseMirror table td:last-child {
+    @apply border-r-0;
+  }
+  .ProseMirror table tr:last-child {
+    @apply border-b-0;
+  }
+  .ProseMirror th {
+    @apply px-4 py-2.5 text-left font-bold bg-muted;
+  }
+  .ProseMirror td {
+    @apply px-4 py-3;
+  }
+
+  .ProseMirror .selectedCell:after {
+    z-index: 2;
+    position: absolute;
+    content: "";
+    left: 0; right: 0; top: 0; bottom: 0;
+    background: hsla(var(--primary) / 0.2);
+    pointer-events: none;
+  }
+  
+  .ProseMirror .column-resize-handle {
+    position: absolute;
+    right: -2px; top: 0; bottom: 0;
+    width: 4px;
+    z-index: 20;
+    background-color: hsla(var(--primary) / 0.4);
+    pointer-events: none;
+  }
+
+  .ProseMirror p.is-editor-empty:first-child::before {
+    @apply text-muted-foreground float-left h-0 pointer-events-none;
+    content: attr(data-placeholder);
+  }
+
+  .ProseMirror .columns-grid {
+    @apply grid gap-4 p-4 my-4 rounded-lg border;
+    background-size: cover;
+    background-position: center;
+  }
+  .ProseMirror .ProseMirror-selectednode .columns-grid {
+    @apply outline-2 outline-ring outline-dashed;
+  }
+}
+    
+    
+
+
+
